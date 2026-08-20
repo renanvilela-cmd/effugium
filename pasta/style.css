@@ -1,0 +1,588 @@
+/* =====================================================
+   EFFUGIUM - ESTILOS GERAIS & LAYOUT BASE
+===================================================== */
+
+:root {
+    --bg-dark: #0a0a0c;
+    --panel-bg: #121216;
+    --card-bg: #18181f;
+    --red: #ff173f;
+    --red-dark: #b30024;
+    --red-light: #ff4d6d;
+    --text-main: #f0f0f5;
+    --text-muted: #8a8a9e;
+    --border-color: #262633;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   ESTRUTURA PRINCIPAL
+===================================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background-color: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.logo h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 23, 63, 0.4);
+}
+
+.logo span {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 23, 63, 0.08);
+    color: #fff;
+    border-color: rgba(255, 23, 63, 0.2);
+}
+
+.nav-btn.active {
+    background: linear-gradient(90deg, rgba(255, 23, 63, 0.2), transparent);
+    color: #fff;
+    border-left: 3px solid var(--red);
+}
+
+.badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 24px 32px;
+    max-width: calc(100vw - 260px);
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.header-info h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    color: #fff;
+}
+
+.day-tag {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.filter-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel-bg);
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.filter-box label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.filter-box input {
+    background: #000;
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* BANNER HORÁRIOS */
+.schedule-banner {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--red);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 24px;
+}
+
+.schedule-banner.closed {
+    border-left-color: #8a8a9e;
+    color: #8a8a9e;
+}
+
+/* =====================================================
+   DASHBOARD & CARDS
+===================================================== */
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.card-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.card-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.card-value.red {
+    color: var(--red);
+}
+
+.section {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    color: #fff;
+}
+
+.section-header span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+/* SALAS GRID */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.room-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.room-number {
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.room-card h3 {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.room-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* LISTA DE RESERVAS */
+.reservation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reservation-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 140px 120px;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.reservation-time {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.reservation-name {
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.reservation-room {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.reservation-players {
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+/* =====================================================
+   ESTEIRA / PIPELINE DE PROCESSOS
+===================================================== */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.process-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.2s ease;
+}
+
+.process-card:hover {
+    transform: translateY(-3px);
+}
+
+.process-pedidos { border-left: 4px solid #ffb703; }
+.process-recepcao { border-left: 4px solid #00b4d8; }
+.process-operacao { border-left: 4px solid var(--red); }
+.process-reset { border-left: 4px solid #7209b7; }
+.process-concluidas { border-left: 4px solid #30ed80; }
+
+.process-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.process-time {
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.process-players {
+    color: var(--text-muted);
+}
+
+.process-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.process-room {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.process-footer {
+    margin-top: 5px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-advance {
+    width: 100%;
+    background: linear-gradient(90deg, var(--red-dark), var(--red));
+    color: #fff;
+    border: none;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    text-transform: uppercase;
+}
+
+.btn-advance:hover {
+    box-shadow: 0 0 15px rgba(255, 23, 63, 0.4);
+}
+
+.tag-finished {
+    color: #30ed80;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.status-pedidos { background: rgba(255, 183, 3, 0.15); color: #ffb703; }
+.status-recepcao { background: rgba(0, 180, 216, 0.15); color: #00b4d8; }
+.status-operacao { background: rgba(255, 23, 63, 0.15); color: var(--red); }
+.status-reset { background: rgba(114, 9, 183, 0.15); color: #b5179e; }
+.status-concluidas { background: rgba(48, 237, 128, 0.15); color: #30ed80; }
+
+/* =====================================================
+   BOTÕES E FORMULÁRIOS
+===================================================== */
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--red-light);
+    box-shadow: 0 0 12px rgba(255, 23, 63, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-muted);
+}
+
+/* BOTÕES / MODAIS / CAMPOS */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    color: #fff;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    background: #000;
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    outline: none;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* AVISOS E NOTIFICAÇÕES */
+.notification-list { display: flex; flex-direction: column; gap: 10px; }
+.notification {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    border-radius: 6px;
+}
+.notification.urgente { border-left: 4px solid var(--red); }
+.notification-title { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; }
+
+/* TOAST */
+#system-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--red);
+    padding: 14px 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 0 20px rgba(255, 23, 63, 0.3);
+    z-index: 9999;
+}
+#system-toast strong { color: var(--red); font-size: 13px; }
+#system-toast span { color: #fff; font-size: 12px; }
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+.empty-state h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 6px; }

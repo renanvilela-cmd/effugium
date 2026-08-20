@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effugium - Sistema Operacional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- SIDEBAR DE NAVEGAÇÃO -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>EFFUGIUM</h1>
+                <span>SISTEMA OPERACIONAL</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="switchTab('dashboard')">
+                    <span>📊 PAINEL GERAL</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('pedidos')">
+                    <span>📥 PEDIDOS</span>
+                    <span class="badge" id="badge-pedidos" style="display: none;">0</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('recepcao')">
+                    <span>🔑 RECEPÇÃO</span>
+                    <span class="badge" id="badge-recepcao" style="display: none;">0</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('operacao')">
+                    <span>🎮 OPERAÇÃO</span>
+                    <span class="badge" id="badge-operacao" style="display: none;">0</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('reset')">
+                    <span>🧹 RESET</span>
+                    <span class="badge" id="badge-reset" style="display: none;">0</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('concluidas')">
+                    <span>✓ CONCLUÍDAS</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('avisos')">
+                    <span>📢 COMUNICAÇÕES</span>
+                    <span class="badge" id="badge-avisos" style="display: none;">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-primary" onclick="openModal('modal-reserva')">+ NOVA RESERVA</button>
+                <button class="btn btn-secondary" onclick="openModal('modal-aviso')">+ COMUNICAÇÃO</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- CABEÇALHO SUPERIOR -->
+            <header class="top-bar">
+                <div class="header-info">
+                    <h1 id="page-title">Painel Geral de Operações</h1>
+                    <span id="dia-semana" class="day-tag">...</span>
+                </div>
+
+                <div class="filter-box">
+                    <label for="filtro-data">DATA DAS OPERAÇÕES:</label>
+                    <input type="date" id="filtro-data" onchange="alterarDataFiltro(this.value)">
+                </div>
+            </header>
+
+            <!-- BANNER DE HORÁRIO DE FUNCIONAMENTO -->
+            <div id="schedule-banner" class="schedule-banner"></div>
+
+            <!-- ÁREA DINÂMICA -->
+            <div id="content-area"></div>
+        </main>
+    </div>
+
+    <!-- MODAL: NOVA RESERVA -->
+    <div id="modal-reserva" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>NOVA RESERVA</h2>
+                <button class="close-btn" onclick="closeModal('modal-reserva')">&times;</button>
+            </div>
+            <form id="form-reserva" onsubmit="criarReserva(event)">
+                <div class="form-group">
+                    <label>NOME DO CLIENTE / GRUPO</label>
+                    <input type="text" id="res-cliente" placeholder="Ex: João Silva" required>
+                </div>
+
+                <div class="form-group">
+                    <label>SALA DE ESCAPE</label>
+                    <select id="res-sala" required>
+                        <option value="">Selecione uma sala</option>
+                        <option value="Porão do Serial Killer">Porão do Serial Killer</option>
+                        <option value="Jogos Mortais">Jogos Mortais</option>
+                        <option value="Circo de Horrores">Circo de Horrores</option>
+                        <option value="Sozinho no Espaço?">Sozinho no Espaço?</option>
+                        <option value="Escape do Alternativo">Escape do Alternativo</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>DATA</label>
+                        <input type="date" id="res-data" onchange="atualizarHorariosDisponiveis()" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>HORÁRIO</label>
+                        <select id="res-horario" required>
+                            <option value="">Selecione a data primeiro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="alerta-horario" class="form-helper"></div>
+
+                <div class="form-group">
+                    <label>NÚMERO DE JOGADORES</label>
+                    <input type="number" id="res-jogadores" min="1" max="10" value="2" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-reserva')">CANCELAR</button>
+                    <button type="submit" class="btn btn-primary">CONFIRMAR RESERVA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: NOVA COMUNICAÇÃO -->
+    <div id="modal-aviso" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>NOVA COMUNICAÇÃO INTERSETORIAL</h2>
+                <button class="close-btn" onclick="closeModal('modal-aviso')">&times;</button>
+            </div>
+            <form id="form-aviso" onsubmit="criarAviso(event)">
+                <div class="form-group">
+                    <label>SETOR DESTINO</label>
+                    <select id="aviso-setor" required>
+                        <option value="Todos">TODOS OS SETORES</option>
+                        <option value="pedidos">PEDIDOS</option>
+                        <option value="recepcao">RECEPÇÃO</option>
+                        <option value="operacao">OPERAÇÃO</option>
+                        <option value="reset">RESET</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>PRIORIDADE</label>
+                    <select id="aviso-prioridade" required>
+                        <option value="normal">NORMAL</option>
+                        <option value="alta">ALTA</option>
+                        <option value="urgente">URGENTE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>MENSAGEM / ALERTA</label>
+                    <textarea id="aviso-mensagem" rows="4" placeholder="Digite a mensagem para a equipe..." required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-aviso')">CANCELAR</button>
+                    <button type="submit" class="btn btn-primary">ENVIAR COMUNICAÇÃO</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

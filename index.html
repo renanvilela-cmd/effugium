@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Effugium • Logística Administrativa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NOTIFICAÇÕES TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- MODAIS -->
+  <div id="modalRoot"></div>
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <img src="logo.jpg" alt="EFFUGIUM ESCAPE ROOM Logo" class="brand-logo">
+      <div>
+        <strong>EFFUGIUM</strong>
+        <small>ESCAPE ROOM</small>
+      </div>
+    </div>
+
+    <nav id="mainNav" class="nav">
+
+      <button class="nav-item active" data-view="dashboard">
+        <span>⌂</span>
+        Dashboard
+      </button>
+
+      <button class="nav-item" data-view="pedidos">
+        <span>◈</span>
+        Pedidos
+        <b class="badge" data-badge="Pedidos">0</b>
+      </button>
+
+      <button class="nav-item" data-view="recepcao">
+        <span>◉</span>
+        Recepção
+        <b class="badge" data-badge="Recepção">0</b>
+      </button>
+
+      <button class="nav-item" data-view="operacao">
+        <span>◉</span>
+        Operação
+        <b class="badge" data-badge="Operação">0</b>
+      </button>
+
+      <button class="nav-item" data-view="reset">
+        <span>↻</span>
+        Reset das Salas
+        <b class="badge" data-badge="Reset">0</b>
+      </button>
+
+      <button class="nav-item" data-view="manutencao">
+        <span>⚙</span>
+        Manutenção
+        <b class="badge" data-badge="Manutenção">0</b>
+      </button>
+
+      <button class="nav-item" data-view="estoque">
+        <span>▦</span>
+        Estoque
+        <b class="badge" data-badge="Estoque">0</b>
+      </button>
+
+      <button class="nav-item" data-view="equipe">
+        <span>♟</span>
+        Equipe
+        <b class="badge" data-badge="Equipe">0</b>
+      </button>
+
+      <button class="nav-item" data-view="comunicacao">
+        <span>✉</span>
+        Comunicação
+        <b class="badge" data-badge="Comunicação">0</b>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="system-mini">
+        <span class="pulse"></span>
+        <div>
+          <b>Sistema online</b>
+          <small>Dados salvos no navegador</small>
+        </div>
+      </div>
+
+      <button class="ghost-btn" id="resetDataBtn">
+        ↺ Limpar dados (Reset)
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- SISTEMA PRINCIPAL -->
+  <main class="app">
+
+    <!-- TOPO -->
+    <header class="topbar">
+
+      <div>
+        <p class="eyebrow">CENTRAL DE LOGÍSTICA</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+
+      <div class="top-actions">
+
+        <div class="clock-box">
+          <span id="currentDate"></span>
+          <strong id="currentTime"></strong>
+        </div>
+
+        <button class="icon-btn" id="notificationBtn" title="Notificações">
+          🔔
+          <span id="globalNotificationCount" class="floating-badge">0</span>
+        </button>
+
+        <button class="primary-btn" id="newReservationBtn">
+          ＋ Nova reserva
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view active"></section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="view"></section>
+
+    <!-- RECEPÇÃO -->
+    <section id="recepcao" class="view"></section>
+
+    <!-- OPERAÇÃO -->
+    <section id="operacao" class="view"></section>
+
+    <!-- RESET -->
+    <section id="reset" class="view"></section>
+
+    <!-- MANUTENÇÃO -->
+    <section id="manutencao" class="view"></section>
+
+    <!-- ESTOQUE -->
+    <section id="estoque" class="view"></section>
+
+    <!-- EQUIPE -->
+    <section id="equipe" class="view"></section>
+
+    <!-- COMUNICAÇÃO -->
+    <section id="comunicacao" class="view"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
